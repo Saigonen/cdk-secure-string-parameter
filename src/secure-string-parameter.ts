@@ -110,6 +110,7 @@ export class SecureStringParameter extends Resource implements IStringParameter,
   get parameterRef(): ParameterReference {
     return {
       parameterName: this.parameterName,
+      parameterArn: this.parameterArn,
     };
   }
   /**

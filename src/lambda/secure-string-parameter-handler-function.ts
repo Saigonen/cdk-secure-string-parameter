@@ -17,7 +17,7 @@ export class SecureStringParameterHandlerFunction extends lambda.Function {
     super(scope, id, {
       description: 'src/lambda/secure-string-parameter-handler.lambda.ts',
       ...props,
-      runtime: new lambda.Runtime('nodejs22.x', lambda.RuntimeFamily.NODEJS, { supportsInlineCode: true }),
+      runtime: new lambda.Runtime('nodejs26.x', lambda.RuntimeFamily.NODEJS, { supportsInlineCode: true }),
       handler: 'index.handler',
       code: lambda.Code.fromAsset(path.join(__dirname, '../../assets/lambda/secure-string-parameter-handler.lambda')),
     });
