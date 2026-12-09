@@ -30,7 +30,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
     '.vscode',
   ],
   pullRequestTemplate: false,
-  cdkVersion: '2.227.0',
+  cdkVersion: '2.277.0',
   constructsVersion: '10.5.1',
   jsiiVersion: '~6.0.0',
   jestOptions: {},
@@ -41,7 +41,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
     },
   },
   lambdaOptions: {
-    runtime: awscdk.LambdaRuntime.NODEJS_22_X,
+    runtime: awscdk.LambdaRuntime.NODEJS_26_X,
     bundlingOptions: {
       sourcemap: true,
     },
