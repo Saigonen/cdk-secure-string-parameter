@@ -32,7 +32,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
   pullRequestTemplate: false,
   cdkVersion: '2.227.0',
   constructsVersion: '10.5.1',
-  jsiiVersion: '^5.8',
+  jsiiVersion: '~6.0.0',
   jestOptions: {},
   integrationTestAutoDiscover: false,
   depsUpgradeOptions: {
@@ -62,6 +62,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
   ],
 });
 
+project.addDevDeps('@stylistic/eslint-plugin@^3.1.0');
 project.setScript('prepare', 'husky');
 
 const yarnrc = project.tryFindFile('.yarnrc.yml');
