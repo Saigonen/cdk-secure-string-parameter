@@ -1,5 +1,5 @@
 import { awscdk } from 'projen';
-import { UpgradeDependenciesSchedule } from 'projen/lib/javascript';
+import { NodePackageManager, UpgradeDependenciesSchedule, YarnNodeLinker } from 'projen/lib/javascript';
 
 const project = new awscdk.AwsCdkConstructLibrary({
   author: 'Matti Saikkonen',
@@ -12,12 +12,26 @@ const project = new awscdk.AwsCdkConstructLibrary({
   npmTrustedPublishing: true,
   stability: 'experimental',
   projenrcTs: true,
+  packageManager: NodePackageManager.YARN_BERRY,
+  yarnBerryOptions: {
+    version: '4.19.0',
+    yarnRcOptions: {
+      nodeLinker: YarnNodeLinker.NODE_MODULES,
+      enableImmutableInstalls: false,
+    },
+  },
+  buildWorkflowOptions: {
+    env: {
+      YARN_ENABLE_IMMUTABLE_INSTALLS: 'true',
+    },
+  },
   gitignore: [
     'cdk.out',
     '.vscode',
   ],
   pullRequestTemplate: false,
   cdkVersion: '2.227.0',
+  constructsVersion: '10.5.1',
   jsiiVersion: '^5.8',
   jestOptions: {},
   integrationTestAutoDiscover: false,
@@ -31,9 +45,6 @@ const project = new awscdk.AwsCdkConstructLibrary({
     bundlingOptions: {
       sourcemap: true,
     },
-  },
-  scripts: {
-    prepare: 'husky',
   },
   devDeps: [
     '@aws-sdk/client-kms',
@@ -50,6 +61,13 @@ const project = new awscdk.AwsCdkConstructLibrary({
   bundledDeps: [
   ],
 });
+
+project.setScript('prepare', 'husky');
+
+const yarnrc = project.tryFindFile('.yarnrc.yml');
+if (yarnrc) {
+  yarnrc.readonly = false;
+}
 
 project.addPackageIgnore('cdk.out');
 
